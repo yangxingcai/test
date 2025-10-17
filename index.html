@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片压缩工具 - 简洁高效的在线图片压缩</title>
+    <meta name="description" content="专业的在线图片压缩工具，支持PNG、JPG等格式，提供苹果风格的用户界面">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部标题区域 -->
+        <header class="header">
+            <h1 class="title">图片压缩工具</h1>
+            <p class="subtitle">简洁高效的在线图片压缩，让您的图片更小更清晰</p>
+            <div class="shortcuts-hint">
+                <span class="shortcut">Ctrl/Cmd + S</span> 下载图片
+                <span class="shortcut">Ctrl/Cmd + R</span> 重置
+                <span class="shortcut">Esc</span> 重置
+            </div>
+        </header>
+
+        <!-- 上传区域 -->
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3 class="upload-title">拖拽图片到这里</h3>
+                    <p class="upload-desc">或者点击选择文件</p>
+                    <p class="upload-formats">支持 PNG、JPG、JPEG 格式</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg" hidden>
+            </div>
+        </section>
+
+        <!-- 控制面板 -->
+        <section class="control-panel" id="controlPanel" style="display: none;">
+            <div class="control-group">
+                <label for="qualitySlider" class="control-label">压缩质量</label>
+                <div class="slider-container">
+                    <input type="range" id="qualitySlider" min="10" max="100" value="80" class="quality-slider">
+                    <span class="slider-value" id="qualityValue">80%</span>
+                </div>
+            </div>
+            <div class="control-buttons">
+                <button class="btn btn-secondary" id="resetBtn">重新选择</button>
+                <button class="btn btn-primary" id="downloadBtn">下载压缩图片</button>
+            </div>
+        </section>
+
+        <!-- 预览区域 -->
+        <section class="preview-section" id="previewSection" style="display: none;">
+            <div class="preview-container">
+                <!-- 原图预览 -->
+                <div class="preview-item">
+                    <h3 class="preview-title">原始图片</h3>
+                    <div class="image-container">
+                        <img id="originalImage" class="preview-image" alt="原始图片">
+                    </div>
+                    <div class="image-info">
+                        <span class="file-size" id="originalSize">-</span>
+                        <span class="image-dimensions" id="originalDimensions">-</span>
+                    </div>
+                </div>
+
+                <!-- 压缩后预览 -->
+                <div class="preview-item">
+                    <h3 class="preview-title">压缩后图片</h3>
+                    <div class="image-container">
+                        <img id="compressedImage" class="preview-image" alt="压缩后图片">
+                    </div>
+                    <div class="image-info">
+                        <span class="file-size" id="compressedSize">-</span>
+                        <span class="image-dimensions" id="compressedDimensions">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 压缩统计信息 -->
+            <div class="compression-stats" id="compressionStats">
+                <div class="stat-item">
+                    <span class="stat-label">压缩比例</span>
+                    <span class="stat-value" id="compressionRatio">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">节省空间</span>
+                    <span class="stat-value" id="spaceSaved">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 加载状态 -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">正在处理图片...</p>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
